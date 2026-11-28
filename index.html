@@ -34,8 +34,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 1px dashed var(--brass); outline-offset: 4px; }
 
-#grain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; opacity: .09; mix-blend-mode: screen; }
-.vignette { position: fixed; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%); }
+#grain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; opacity: .045; mix-blend-mode: screen; }
+.vignette { position: fixed; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.5) 100%); }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; }
@@ -58,7 +58,7 @@ a:focus-visible, button:focus-visible { outline: 1px dashed var(--brass); outlin
 /* ---------- héros ---------- */
 .hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2.5rem, 6vw, 4rem); }
 .edge { color: var(--brass); opacity: .75; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.hero h1 { font: 400 clamp(4.4rem, 21vw, 15rem)/.82 var(--display); margin: 2rem 0 1.6rem; letter-spacing: -.02em; text-shadow: 0 0 40px rgba(176,138,78,.15); animation: flicker 7s infinite; }
+.hero h1 { font: 400 clamp(4.4rem, 21vw, 15rem)/.82 var(--display); margin: 2rem 0 1.6rem; letter-spacing: -.02em; text-shadow: 0 0 40px rgba(176,138,78,.15); }
 .hero h1 em { font-style: italic; color: var(--brass); }
 .hero-row { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
 .tagline { font: italic 300 clamp(1.15rem, 2.4vw, 1.5rem)/1.4 var(--body); max-width: 30ch; margin: 0; }
@@ -345,7 +345,6 @@ a:hover .play i { background: var(--blood); }
   const img = gc.createImageData(220, 220);
   function grain() { const d = img.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = d[i+1] = d[i+2] = v; d[i+3] = 255; } gc.putImageData(img, 0, 0); }
   grain();
-  if (!reduce) { let t = 0; (function loop() { if (++t % 3 === 0) grain(); requestAnimationFrame(loop); })(); }
 
   // plaques photo générées
   function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
