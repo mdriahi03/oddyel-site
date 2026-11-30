@@ -56,7 +56,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--fg); outline-of
 /* ---------- en-tête ---------- */
 .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: linear-gradient(rgba(8,9,11,.92) 60%, transparent); }
 .site-header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.1rem; position: relative; }
-.wordmark { font: 900 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; gap: .7rem; font: 900 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; }
+.wordmark .logo { width: 40px; height: 40px; border-radius: 9px; display: block; box-shadow: 0 0 0 1px rgba(233,231,227,.08); }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2.2rem; }
 .site-nav a { text-decoration: none; color: var(--muted); transition: color .25s; }
 .site-nav a:hover { color: var(--fg); }
@@ -218,7 +219,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="#top">Oddyel</a>
+    <a class="wordmark" href="#top" aria-label="Oddyel, retour en haut"><img class="logo" src="/logo-128.png" alt="" width="40" height="40"><span>Oddyel</span></a>
     <button class="menu-toggle mono" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav">
       <ul class="mono">
