@@ -6,7 +6,7 @@
 <title>Oddyel · Artiste du 13e, basé à Saint-Denis (93)</title>
 <meta name="description" content="Oddyel, artiste du 13e arrondissement de Paris, basé à Saint-Denis (93). Écoutez ON SIDE (CCTF), Mal au cœur, Vaurien et Ça paye, regardez ses clips et contactez-le.">
 <link rel="canonical" href="https://oddyel-site.vercel.app/">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#2a2d32">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -30,11 +30,11 @@
 /* Layout: un homme dans l'ombre — photo qui se fond dans le noir, typo haute et serrée,
    beaucoup de vide, un seul rouge (celui de sa veste) utilisé avec parcimonie. */
 :root {
-  --bg: #08090b;          /* noir froid */
-  --bg-2: #101215;        /* surfaces */
-  --bg-3: #171a1e;
+  --bg: #2a2d32;          /* anthracite */
+  --bg-2: #33363c;        /* surfaces */
+  --bg-3: #3a3e44;
   --fg: #e9e7e3;          /* blanc cassé */
-  --muted: #7d8187;       /* gris acier */
+  --muted: #9a9fa6;       /* gris acier */
   --red: #a3242e;         /* rouge de la veste, éteint */
   --line: rgba(233, 231, 227, .1);
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
@@ -54,7 +54,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--fg); outline-of
 .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .16em; font-size: .7rem; font-weight: 400; }
 
 /* ---------- en-tête ---------- */
-.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: linear-gradient(rgba(8,9,11,.92) 60%, transparent); }
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: linear-gradient(rgba(42,45,50,.92) 60%, transparent); }
 .site-header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.1rem; position: relative; }
 .wordmark { display: inline-flex; align-items: center; gap: .7rem; font: 900 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; }
 .wordmark .logo { width: 40px; height: 40px; border-radius: 9px; display: block; box-shadow: 0 0 0 1px rgba(233,231,227,.08); }
@@ -73,7 +73,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--fg); outline-of
 .hero { position: relative; overflow: hidden; min-height: min(88vh, 860px); display: flex; align-items: flex-end; margin-top: -72px; }
 .hero-photo { position: absolute; top: 0; bottom: 0; right: 0; width: 58%; max-width: 100%; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 20%; display: block; filter: brightness(1.02) contrast(1.06) saturate(.9); }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, rgba(8,9,11,.2) 22%, rgba(8,9,11,0) 42%), linear-gradient(0deg, var(--bg) 0%, rgba(8,9,11,0) 22%), linear-gradient(180deg, var(--bg) 0%, rgba(8,9,11,0) 12%); }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, rgba(42,45,50,.2) 22%, rgba(42,45,50,0) 42%), linear-gradient(0deg, var(--bg) 0%, rgba(42,45,50,0) 22%), linear-gradient(180deg, var(--bg) 0%, rgba(42,45,50,0) 12%); }
 .hero .wrap { position: relative; width: 100%; padding-block: 140px clamp(3rem, 7vw, 5rem); }
 .place { color: var(--muted); display: flex; align-items: center; gap: .8rem; }
 .place::before { content: ""; width: 28px; height: 1px; background: var(--red); }
@@ -85,7 +85,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--fg); outline-of
   .hero { min-height: 0; }
   .hero-photo { width: 100%; }
   .hero-photo img { object-position: 72% 15%; filter: brightness(.88) contrast(1.06) saturate(.85); }
-  .hero-photo::after { background: linear-gradient(0deg, var(--bg) 8%, rgba(8,9,11,.35) 55%, rgba(8,9,11,.2) 80%, var(--bg) 100%); }
+  .hero-photo::after { background: linear-gradient(0deg, var(--bg) 8%, rgba(42,45,50,.35) 55%, rgba(42,45,50,.2) 80%, var(--bg) 100%); }
   .hero .wrap { padding-top: 46vh; }
 }
 
@@ -173,7 +173,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--bg-2); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 22%; display: block; transform: scale(1.35); transform-origin: 78% 25%; filter: brightness(.7) contrast(1.1) saturate(.5); }
-.portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(8,9,11,0) 40%, var(--bg) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(8,9,11,0) 35%); }
+.portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(42,45,50,0) 40%, var(--bg) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(42,45,50,0) 35%); }
 .story .lead { font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.4; margin: 1.6rem 0 1.4rem; max-width: 30ch; }
 .story h2 { margin-bottom: 1.6rem; }
 .story p { max-width: 58ch; margin: 0 0 1.1rem; color: #b9b8b5; }
