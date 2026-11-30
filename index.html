@@ -140,7 +140,13 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .clips { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 
 /* singles : CCTF en grand, les trois autres empilés */
-.singles { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch; }
+.singles { display: grid; grid-template-columns: minmax(0, 1.3fr) clamp(40px, 5vw, 72px) minmax(0, 1fr); gap: clamp(.8rem, 1.6vw, 1.4rem); align-items: stretch; }
+.bolt { position: relative; align-self: stretch; }
+.bolt svg { position: absolute; inset: 4% 0; width: 100%; height: 92%; overflow: visible; animation: flash 3s infinite .5s; }
+.bolt polyline { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(210,225,255,.9)) drop-shadow(0 0 22px rgba(180,200,255,.55)); fill: none; stroke: #fff; stroke-width: 3.2; stroke-linejoin: miter; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.bolt .br { stroke-width: 1.8; opacity: .8; }
+@keyframes flash { 0%, 100% { opacity: .9; } 3% { opacity: .25; } 6% { opacity: 1; } 9% { opacity: .5; } 12% { opacity: 1; } 40% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .bolt svg { animation: none; } }
 .feature .tile .t { font-size: clamp(2.4rem, 5vw, 3.6rem); }
 .feature { width: min(100% - 48px, 600px, 69vh); margin-left: 48px; }
 .feature h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
@@ -158,7 +164,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .row .info { display: grid; gap: .5rem; min-width: 0; }
 .row h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .row .meta { justify-content: flex-start; gap: 1.2rem; }
-@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } .feature { width: min(100%, 53vh); margin-inline: auto; } }
+@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } .bolt { display: none; } .feature { width: min(100%, 53vh); margin-inline: auto; } }
 /* histoire */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--bg-2); }
@@ -287,6 +293,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
           <h3>On side (CCTF)</h3>
           <div class="meta mono"><span>Single</span><span>2026</span></div>
         </a>
+        <div class="bolt" aria-hidden="true"><svg viewBox="0 0 60 400" preserveAspectRatio="none"><polyline points="36,0 22,88 40,98 16,206 38,220 12,326 30,336 22,400" /><polyline class="br" points="40,98 52,140 44,148 56,190" /><polyline class="br" points="38,220 26,262 34,268 24,300" /></svg></div>
         <div class="stack">
           <a class="card row" href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener">
             <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>03</span><span>2026</span></div><div class="t">Mal au cœur</div></div>
