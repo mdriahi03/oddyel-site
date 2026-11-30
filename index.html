@@ -167,6 +167,13 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .row:first-child { border-top: 0; padding-top: 0; }
 .row .tile { aspect-ratio: 1; width: clamp(88px, 26%, 150px); flex: none; }
 .row .tile .t, .row .tile .n { display: none; }
+/* reflet brillant plus espacé sur les trois autres singles */
+.row .tile::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; z-index: 3; pointer-events: none; background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.04) 35%, rgba(255,255,255,.26) 50%, rgba(255,255,255,.04) 65%, transparent 100%); transform: translateX(-140%) skewX(-12deg); animation: shine-slow 7s ease-in-out infinite; }
+.row:nth-child(1) .tile::after { animation-delay: 1.5s; }
+.row:nth-child(2) .tile::after { animation-delay: 3.8s; }
+.row:nth-child(3) .tile::after { animation-delay: 6s; }
+@keyframes shine-slow { 0% { transform: translateX(-140%) skewX(-12deg); } 20%, 100% { transform: translateX(320%) skewX(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .row .tile::after { animation: none; display: none; } }
 .row .info { display: grid; gap: .5rem; min-width: 0; }
 .row h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .row .meta { justify-content: flex-start; gap: 1.2rem; }
