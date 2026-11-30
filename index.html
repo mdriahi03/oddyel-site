@@ -509,8 +509,18 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
         for (let i = 0; i < k; i++) svg += mini(x0 + (i + .5) * (x1 - x0) / k + (Math.random() - .5) * 14, rc.top + 4 + Math.random() * Math.max(10, rc.bottom - rc.top - 50), 24 + Math.random() * 24, 'small');
       });
       // cadre d'éclairs autour de toute la section
-      svg += line(jag([[cx, F.top], [F.left, F.top], [F.left, F.bottom], [cx, F.bottom]], 6, 22), 'frame');
-      svg += line(jag([[cx, F.top], [F.right, F.top], [F.right, F.bottom], [cx, F.bottom]], 6, 22), 'frame');
+      // contour découpé en plusieurs éclairs séparés
+      const per = [[F.left, F.top], [F.right, F.top], [F.right, F.bottom], [F.left, F.bottom], [F.left, F.top]];
+      const lens = per.slice(1).map((p, i) => Math.hypot(p[0] - per[i][0], p[1] - per[i][1])), total = lens.reduce((x, y) => x + y, 0);
+      const ptAt = d => { for (let i = 0; i < lens.length; i++) { if (d <= lens[i]) { const t = d / lens[i]; return [per[i][0] + (per[i + 1][0] - per[i][0]) * t, per[i][1] + (per[i + 1][1] - per[i][1]) * t]; } d -= lens[i]; } return per[0]; };
+      let dist = Math.random() * 40;
+      while (dist < total - 40) {
+        const segLen = 70 + Math.random() * 130, end = Math.min(total - 10, dist + segLen), pts = [ptAt(dist)];
+        let acc = 0; lens.forEach((l, i) => { acc += l; if (acc > dist && acc < end) pts.push(per[i + 1]); });
+        pts.push(ptAt(end));
+        svg += line(jag(pts, 6, 16), 'frame');
+        dist = end + 30 + Math.random() * 50;
+      }
       const edge = () => { const side = Math.floor(Math.random() * 4), t = Math.random();
         return side === 0 ? [[F.left + (F.right - F.left) * t, F.top], [0, -1]] : side === 1 ? [[F.right, F.top + (F.bottom - F.top) * t], [1, 0]] : side === 2 ? [[F.left + (F.right - F.left) * t, F.bottom], [0, 1]] : [[F.left, F.top + (F.bottom - F.top) * t], [-1, 0]]; };
       for (let k = 0; k < 10; k++) { const [p, [dx, dy]] = edge(), L = 14 + Math.random() * 26, side = (Math.random() - .5) * L;
