@@ -121,6 +121,20 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .card .meta { display: flex; justify-content: space-between; gap: .5rem; color: var(--muted); }
 .clips { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 
+/* singles : CCTF en grand, les trois autres empilés */
+.singles { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch; }
+.feature .tile .t { font-size: clamp(2.8rem, 6vw, 4.6rem); }
+.feature h3 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.feature .tile:has(.thumb) .t { display: none; }
+.stack { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.row { flex-direction: row; align-items: center; gap: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; padding-top: 0; }
+.row .tile { aspect-ratio: 1; width: clamp(96px, 34%, 210px); flex: none; }
+.row .tile .t, .row .tile .n { display: none; }
+.row .info { display: grid; gap: .5rem; min-width: 0; }
+.row h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.row .meta { justify-content: flex-start; gap: 1.2rem; }
+@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } }
 /* histoire */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--bg-2); }
@@ -240,27 +254,35 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
         <div><span class="mono">Discographie</span><h2>Singles</h2></div>
         <a class="btn" href="https://www.youtube.com/channel/UCCOSb9a8y6nKI7l5LqojkQQ" target="_blank" rel="noopener"><svg class="ico ico-youtubemusic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg>Tout écouter ↗</a>
       </div>
-      <div class="grid">
-        <a class="card" href="https://www.youtube.com/playlist?list=OLAK5uy_kTsS3x2YNRN7t3tsjQJlKS4nBywECKs5w" target="_blank" rel="noopener">
-          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/E8oZeDWKo50/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:linear-gradient(160deg, #1c2230, transparent 70%)"></div><div class="n mono"><span>04</span><span>2026</span></div><div class="t">On side<br>(CCTF)</div></div>
+      <div class="singles">
+        <a class="card feature" href="https://www.youtube.com/playlist?list=OLAK5uy_kTsS3x2YNRN7t3tsjQJlKS4nBywECKs5w" target="_blank" rel="noopener">
+          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/E8oZeDWKo50/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:linear-gradient(160deg, #1c2230, transparent 70%)"></div><div class="n mono"><span>À la une</span><span>2026</span></div><div class="t">On side<br>(CCTF)</div></div>
           <h3>On side (CCTF)</h3>
           <div class="meta mono"><span>Single</span><span>2026</span></div>
         </a>
-        <a class="card" href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener">
-          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>03</span><span>2026</span></div><div class="t">Mal au cœur</div></div>
-          <h3>Mal au cœur</h3>
-          <div class="meta mono"><span>Single</span><span>2026</span></div>
-        </a>
-        <a class="card" href="https://www.youtube.com/watch?v=HgeK6044ZoQ" target="_blank" rel="noopener">
-          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/HgeK6044ZoQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:linear-gradient(200deg, #24262a, transparent 65%)"></div><div class="n mono"><span>02</span><span>2025</span></div><div class="t">Vaurien</div></div>
-          <h3>Vaurien</h3>
-          <div class="meta mono"><span>Single</span><span>2025</span></div>
-        </a>
-        <a class="card" href="https://www.youtube.com/playlist?list=OLAK5uy_nmnBwsXtLaoUlZ9v75ifhAAN8BvzmwBwA" target="_blank" rel="noopener">
-          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/eM_6Yj7AtOk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 20% 20%, #1d2026, transparent 65%)"></div><div class="n mono"><span>01</span><span>2025</span></div><div class="t">Ça paye</div></div>
-          <h3>Ça paye</h3>
-          <div class="meta mono"><span>Single</span><span>2025</span></div>
-        </a>
+        <div class="stack">
+          <a class="card row" href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener">
+            <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>03</span><span>2026</span></div><div class="t">Mal au cœur</div></div>
+            <div class="info">
+              <h3>Mal au cœur</h3>
+              <div class="meta mono"><span>Single</span><span>2026</span></div>
+            </div>
+          </a>
+          <a class="card row" href="https://www.youtube.com/watch?v=HgeK6044ZoQ" target="_blank" rel="noopener">
+            <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/HgeK6044ZoQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:linear-gradient(200deg, #24262a, transparent 65%)"></div><div class="n mono"><span>02</span><span>2025</span></div><div class="t">Vaurien</div></div>
+            <div class="info">
+              <h3>Vaurien</h3>
+              <div class="meta mono"><span>Single</span><span>2025</span></div>
+            </div>
+          </a>
+          <a class="card row" href="https://www.youtube.com/playlist?list=OLAK5uy_nmnBwsXtLaoUlZ9v75ifhAAN8BvzmwBwA" target="_blank" rel="noopener">
+            <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/eM_6Yj7AtOk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 20% 20%, #1d2026, transparent 65%)"></div><div class="n mono"><span>01</span><span>2025</span></div><div class="t">Ça paye</div></div>
+            <div class="info">
+              <h3>Ça paye</h3>
+              <div class="meta mono"><span>Single</span><span>2025</span></div>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   </section>
