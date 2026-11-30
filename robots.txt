@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oddyel-site.vercel.app/sitemap.xml
+Sitemap: https://oddyel.com/sitemap.xml
