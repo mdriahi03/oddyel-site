@@ -126,8 +126,8 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .release { position: relative; }
 .release > :not(.cloud) { position: relative; z-index: 1; }
 .cloud { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-.cloud path { fill: none; stroke: #808080; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.cloud .curl { stroke-width: 2.4; }
+.cloud path { fill: none; stroke: #808080; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+@media (min-width: 721px) { .release { padding: clamp(2.5rem, 5vw, 4rem) 12% clamp(2.5rem, 5vw, 4rem) 5%; } }
 @media (max-width: 720px) { .cloud { display: none; } }
 .release { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .release .tile { aspect-ratio: 1; }
@@ -276,7 +276,13 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
     <div class="wrap">
       <div class="section-heading"><span class="mono">Dernier clip</span></div>
       <div class="release">
-        <svg class="cloud" aria-hidden="true"></svg>
+<svg class="cloud" viewBox="0 0 1000 430" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M38 300 C-5 290 -5 200 40 190 C10 120 60 40 150 38 C180 -10 330 -15 360 30 C400 -20 560 -22 590 26 C640 -15 770 -10 790 34 C870 20 930 100 905 170 Q955 200 998 185 Q960 250 905 290 C935 360 880 430 800 408 C760 445 640 445 610 405 C570 445 440 445 410 405 C370 445 240 445 210 400 C140 435 30 400 38 300 Z"/>
+          <path d="M360 30 C340 92 432 104 428 58"/>
+          <path d="M410 405 C394 350 474 342 470 382"/>
+          <path d="M905 290 C858 282 846 228 884 222"/>
+          <path d="M150 38 C150 90 210 100 222 72"/>
+        </svg>
         <a href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener" aria-label="Voir le clip MAL AU CŒUR sur YouTube">
           <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>Oddyel</span><span>2026</span></div><div class="play"><i></i></div><div class="t">Mal au cœur</div></div>
         </a>
@@ -519,43 +525,6 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(draw, 3000);
   }
 
-  // nuage (contour seulement) autour du dernier clip
-  const cloud = document.querySelector('.cloud');
-  if (cloud) {
-    const drawCloud = () => {
-      const r = cloud.parentElement.getBoundingClientRect();
-      const W = r.width, H = r.height, pad = innerWidth < 720 ? 6 : 34;
-      const L = -pad, T = -pad, R = W + pad, B = H + pad;
-      // parcours du contour (sens horaire), avec coins arrondis
-      const rad = Math.min(60, (R - L) / 6, (B - T) / 6);
-      const pts = []; const step = innerWidth < 720 ? 46 : 70;
-      const seg = (x0, y0, x1, y1) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / step)); for (let i = 0; i < n; i++) pts.push([x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n]); };
-      seg(L + rad, T, R - rad, T); pts.push([R - rad * .3, T + rad * .3]);
-      seg(R, T + rad, R, B - rad); pts.push([R - rad * .3, B - rad * .3]);
-      seg(R - rad, B, L + rad, B); pts.push([L + rad * .3, B - rad * .3]);
-      seg(L, B - rad, L, T + rad); pts.push([L + rad * .3, T + rad * .3]);
-      let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`, curls = '';
-      const cx = (L + R) / 2, cy = (T + B) / 2;
-      pts.forEach((p, i) => {
-        const q = pts[(i + 1) % pts.length], len = Math.hypot(q[0] - p[0], q[1] - p[1]);
-        const br = len * (.56 + (i % 3) * .06);
-        d += ` A${br.toFixed(1)},${br.toFixed(1)} 0 0 1 ${q[0].toFixed(1)},${q[1].toFixed(1)}`;
-        if (i % 3 === 1) {
-          // petite volute qui rentre vers l'intérieur, au creux entre deux bosses
-          let nx = cx - q[0], ny = cy - q[1]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
-          const c1 = 13, c2 = 7;
-          const a = [q[0] + nx * c1 * 2, q[1] + ny * c1 * 2];
-          const tx = -ny, ty = nx;
-          const b = [a[0] - nx * c2 * 1.2 + tx * c2, a[1] - ny * c2 * 1.2 + ty * c2];
-          curls += `<path class="curl" d="M${q[0].toFixed(1)},${q[1].toFixed(1)} A${c1},${c1} 0 0 1 ${a[0].toFixed(1)},${a[1].toFixed(1)} A${c2},${c2} 0 0 1 ${b[0].toFixed(1)},${b[1].toFixed(1)}"/>`;
-        }
-      });
-      cloud.innerHTML = `<path d="${d} Z"/>` + curls;
-    };
-    drawCloud();
-    addEventListener('resize', drawCloud);
-    addEventListener('load', drawCloud);
-  }
   // panneau écouter
   const dlg = document.getElementById('listen');
   document.querySelectorAll('[data-listen]').forEach(b => b.addEventListener('click', () => { dlg.hidden = false; document.getElementById('listen-close').focus(); }));
