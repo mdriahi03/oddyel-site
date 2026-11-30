@@ -147,8 +147,8 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .feature .tile:has(.thumb) .t { display: none; }
 /* reflet brillant sur la pochette à la une */
 .feature .tile::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 70% 55% at 0% 0%, rgba(255,255,255,.07) 0%, rgba(255,255,255,.02) 50%, transparent 75%); }
-.feature .tile::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; z-index: 3; pointer-events: none; background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.05) 35%, rgba(255,255,255,.32) 50%, rgba(255,255,255,.05) 65%, transparent 100%); transform: translateX(-140%) skewX(-12deg); animation: shine 6s ease-in-out infinite 1s; }
-@keyframes shine { 0% { transform: translateX(-140%) skewX(-12deg); } 30%, 100% { transform: translateX(320%) skewX(-12deg); } }
+.feature .tile::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; z-index: 3; pointer-events: none; background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.05) 35%, rgba(255,255,255,.32) 50%, rgba(255,255,255,.05) 65%, transparent 100%); transform: translateX(-140%) skewX(-12deg); animation: shine 3s ease-in-out infinite .5s; }
+@keyframes shine { 0% { transform: translateX(-140%) skewX(-12deg); } 45%, 100% { transform: translateX(320%) skewX(-12deg); } }
 @media (prefers-reduced-motion: reduce) { .feature .tile::after { animation: none; display: none; } }
 .stack { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1rem; align-self: start; }
 .row { flex-direction: row; align-items: center; gap: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
