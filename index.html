@@ -142,11 +142,15 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 /* singles : CCTF en grand, les trois autres empilés */
 .singles { display: grid; grid-template-columns: auto clamp(40px, 5vw, 72px) minmax(0, 1fr); gap: clamp(.8rem, 1.6vw, 1.4rem); align-items: stretch; }
 .bolt { position: relative; align-self: stretch; }
-.bolt svg { position: absolute; inset: 4% 0; width: 100%; height: 92%; overflow: visible; animation: flash 3s infinite .5s; }
-.bolt polyline { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(210,225,255,.9)) drop-shadow(0 0 22px rgba(180,200,255,.55)); fill: none; stroke: #fff; stroke-width: 3.2; stroke-linejoin: miter; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.bolt .br { stroke-width: 1.8; opacity: .8; }
+.singles { position: relative; }
+.storm { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; animation: flash 3s infinite .5s; }
+.storm polyline { fill: none; stroke: #fff; stroke-linejoin: miter; stroke-linecap: round; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(210,225,255,.85)) drop-shadow(0 0 20px rgba(180,200,255,.45)); }
+.storm .main { stroke-width: 3.2; }
+.storm .arm { stroke-width: 1.8; opacity: .9; }
+.storm .wrap { stroke-width: 1.3; opacity: .75; }
+.storm .twig { stroke-width: 1; opacity: .6; }
 @keyframes flash { 0%, 100% { opacity: .9; } 3% { opacity: .25; } 6% { opacity: 1; } 9% { opacity: .5; } 12% { opacity: 1; } 40% { opacity: .9; } }
-@media (prefers-reduced-motion: reduce) { .bolt svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .storm { animation: none; } }
 .feature .tile .t { font-size: clamp(2.4rem, 5vw, 3.6rem); }
 .feature { width: min(600px, 69vh, 44vw); margin-left: clamp(0px, 3vw, 48px); }
 .feature h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
@@ -164,7 +168,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .row .info { display: grid; gap: .5rem; min-width: 0; }
 .row h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .row .meta { justify-content: flex-start; gap: 1.2rem; }
-@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } .bolt { display: none; } .feature { width: min(100%, 53vh); margin-inline: auto; } }
+@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } .bolt, .storm { display: none; } .feature { width: min(100%, 53vh); margin-inline: auto; } }
 /* histoire */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--bg-2); }
@@ -293,7 +297,8 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
           <h3>On side (CCTF)</h3>
           <div class="meta mono"><span>Single</span><span>2026</span></div>
         </a>
-        <div class="bolt" aria-hidden="true"><svg viewBox="0 0 60 400" preserveAspectRatio="none"><polyline points="36,0 22,88 40,98 16,206 38,220 12,326 30,336 22,400" /><polyline class="br" points="40,98 52,140 44,148 56,190" /><polyline class="br" points="38,220 26,262 34,268 24,300" /></svg></div>
+        <div class="bolt" aria-hidden="true"></div>
+        <svg class="storm" aria-hidden="true"></svg>
         <div class="stack">
           <a class="card row" href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener">
             <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>03</span><span>2026</span></div><div class="t">Mal au cœur</div></div>
@@ -421,6 +426,67 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
   tog.addEventListener('click', () => setMenu(tog.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', e => { if (e.target.closest('a') && mq.matches) setMenu(false); });
 
+
+  // éclair qui entoure les singles
+  const storm = document.querySelector('.storm');
+  if (storm) {
+    const box = storm.parentElement;
+    const jag = (pts, amp, step) => {
+      const out = [pts[0]];
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+        const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(len / step));
+        const nx = -(y1 - y0) / (len || 1), ny = (x1 - x0) / (len || 1);
+        for (let k = 1; k <= n; k++) {
+          const t = k / n, o = k === n ? 0 : (Math.random() * 2 - 1) * amp;
+          out.push([x0 + (x1 - x0) * t + nx * o, y0 + (y1 - y0) * t + ny * o]);
+        }
+      }
+      return out;
+    };
+    const line = (pts, cls) => `<polyline class="${cls}" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>`;
+    const around = (r, pad, startSide) => {
+      const L = r.left - pad, R = r.right + pad, T = r.top - pad, B = r.bottom + pad;
+      return startSide === 'right' ? [[R, T], [L, T], [L, B], [R, B], [R, T + (B - T) * .35]] : [[L, B], [R, B], [R, T], [L, T], [L, B - (B - T) * .35]];
+    };
+    const draw = () => {
+      const bolt = box.querySelector('.bolt');
+      if (!bolt || getComputedStyle(bolt).display === 'none') { storm.innerHTML = ''; return; }
+      const o = box.getBoundingClientRect();
+      const rel = el => { const r = el.getBoundingClientRect(); return { left: r.left - o.left, right: r.right - o.left, top: r.top - o.top, bottom: r.bottom - o.top }; };
+      const b = rel(bolt), cx = (b.left + b.right) / 2;
+      const f = rel(box.querySelector('.feature .tile'));
+      const rows = [...box.querySelectorAll('.row .tile')].map(rel);
+      const top = Math.min(f.top, rows[0] ? rows[0].top : f.top) - 18, bot = Math.max(f.bottom, rows.length ? rows[rows.length - 1].bottom : f.bottom) + 18;
+      let svg = '';
+      // tronc principal
+      const trunk = jag([[cx + 6, top], [cx - 8, top + (bot - top) * .3], [cx + 8, top + (bot - top) * .62], [cx - 4, bot]], 9, 26);
+      svg += line(trunk, 'main');
+      const at = y => trunk.reduce((a, p) => Math.abs(p[1] - y) < Math.abs(a[1] - y) ? p : a);
+      // bras vers CCTF et contour du carré
+      const p1 = at(f.top + (f.bottom - f.top) * .18), p2 = at(f.top + (f.bottom - f.top) * .78);
+      svg += line(jag([p1, [f.right + 8, f.top - 8]], 6, 18), 'arm');
+      svg += line(jag([[f.right + 8, f.top - 8], ...around(f, 8, 'right').slice(1)], 5, 22), 'wrap');
+      svg += line(jag([p2, [f.right + 8, f.bottom + 8], [f.right - (f.right - f.left) * .4, f.bottom + 14]], 6, 18), 'arm');
+      // bras vers chaque single et contour
+      rows.forEach((r, i) => {
+        const y = (r.top + r.bottom) / 2, p = at(y + (i - 1) * 6);
+        svg += line(jag([p, [r.left - 6, y]], 6, 14), 'arm');
+        svg += line(jag([[r.left - 6, y], [r.left - 6, r.bottom + 6], [r.right + 6, r.bottom + 6], [r.right + 6, r.top - 6], [r.left - 6, r.top - 6], [r.left - 6, y - 12]], 4, 16), 'wrap');
+        svg += line(jag([[r.right + 6, r.top - 6], [r.right + 40, r.top - 22]], 5, 10), 'twig');
+      });
+      // petites ramifications sur le tronc
+      for (let k = 0; k < 6; k++) {
+        const p = trunk[Math.floor(Math.random() * trunk.length)], d = Math.random() < .5 ? -1 : 1;
+        svg += line(jag([p, [p[0] + d * (14 + Math.random() * 22), p[1] + 20 + Math.random() * 40]], 4, 9), 'twig');
+      }
+      storm.innerHTML = svg;
+    };
+    draw();
+    addEventListener('resize', draw);
+    addEventListener('load', draw);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(draw, 3000);
+  }
   // panneau écouter
   const dlg = document.getElementById('listen');
   document.querySelectorAll('[data-listen]').forEach(b => b.addEventListener('click', () => { dlg.hidden = false; document.getElementById('listen-close').focus(); }));
