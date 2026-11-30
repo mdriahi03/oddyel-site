@@ -92,6 +92,8 @@ h2 { font: 800 clamp(2.8rem, 8vw, 5.2rem)/.92 var(--display); text-transform: up
 
 /* tuiles typographiques (pochettes en attendant les vraies) */
 .tile { position: relative; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); max-width: 100%; }
+.tile .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.5) saturate(.75); transition: filter .5s, transform .8s; }
+a:hover .tile .thumb { filter: brightness(.75) saturate(.9); transform: scale(1.03); }
 .tile .shade { position: absolute; inset: 0; transition: opacity .6s; }
 .tile .t { position: absolute; left: 1.1rem; right: 1.1rem; bottom: 1rem; font: 900 clamp(1.8rem, 3.4vw, 2.6rem)/.9 var(--display); text-transform: uppercase; color: var(--fg); transition: transform .5s; }
 .tile .n { position: absolute; top: 1rem; left: 1.1rem; right: 1.1rem; display: flex; justify-content: space-between; color: var(--muted); }
@@ -202,7 +204,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
       <div class="section-heading"><span class="mono">Dernier clip</span></div>
       <div class="release">
         <a href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener" aria-label="Voir le clip MAL AU CŒUR sur YouTube">
-          <div class="tile"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>Oddyel</span><span>2026</span></div><div class="play"><i></i></div><div class="t">Mal au cœur</div></div>
+          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>Oddyel</span><span>2026</span></div><div class="play"><i></i></div><div class="t">Mal au cœur</div></div>
         </a>
         <div>
           <span class="mono" style="color:var(--muted)">Single · clip officiel</span>
@@ -226,22 +228,22 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
       </div>
       <div class="grid">
         <a class="card" href="https://www.youtube.com/playlist?list=OLAK5uy_kTsS3x2YNRN7t3tsjQJlKS4nBywECKs5w" target="_blank" rel="noopener">
-          <div class="tile"><div class="shade" style="background:linear-gradient(160deg, #1c2230, transparent 70%)"></div><div class="n mono"><span>04</span><span>2026</span></div><div class="t">On side<br>(CCTF)</div></div>
+          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/E8oZeDWKo50/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:linear-gradient(160deg, #1c2230, transparent 70%)"></div><div class="n mono"><span>04</span><span>2026</span></div><div class="t">On side<br>(CCTF)</div></div>
           <h3>On side (CCTF)</h3>
           <div class="meta mono"><span>Single</span><span>2026</span></div>
         </a>
         <a class="card" href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener">
-          <div class="tile"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>03</span><span>2026</span></div><div class="t">Mal au cœur</div></div>
+          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>03</span><span>2026</span></div><div class="t">Mal au cœur</div></div>
           <h3>Mal au cœur</h3>
           <div class="meta mono"><span>Single</span><span>2026</span></div>
         </a>
         <a class="card" href="https://www.youtube.com/watch?v=HgeK6044ZoQ" target="_blank" rel="noopener">
-          <div class="tile"><div class="shade" style="background:linear-gradient(200deg, #24262a, transparent 65%)"></div><div class="n mono"><span>02</span><span>2025</span></div><div class="t">Vaurien</div></div>
+          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/HgeK6044ZoQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:linear-gradient(200deg, #24262a, transparent 65%)"></div><div class="n mono"><span>02</span><span>2025</span></div><div class="t">Vaurien</div></div>
           <h3>Vaurien</h3>
           <div class="meta mono"><span>Single</span><span>2025</span></div>
         </a>
         <a class="card" href="https://www.youtube.com/playlist?list=OLAK5uy_nmnBwsXtLaoUlZ9v75ifhAAN8BvzmwBwA" target="_blank" rel="noopener">
-          <div class="tile"><div class="shade" style="background:radial-gradient(circle at 20% 20%, #1d2026, transparent 65%)"></div><div class="n mono"><span>01</span><span>2025</span></div><div class="t">Ça paye</div></div>
+          <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/eM_6Yj7AtOk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 20% 20%, #1d2026, transparent 65%)"></div><div class="n mono"><span>01</span><span>2025</span></div><div class="t">Ça paye</div></div>
           <h3>Ça paye</h3>
           <div class="meta mono"><span>Single</span><span>2025</span></div>
         </a>
@@ -257,17 +259,17 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
       </div>
       <div class="grid clips">
         <a class="card" href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener">
-          <div class="tile wide"><div class="shade" style="background:radial-gradient(circle at 70% 40%, rgba(163,36,46,.3), transparent 60%)"></div><div class="play"><i></i></div></div>
+          <div class="tile wide"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 70% 40%, rgba(163,36,46,.3), transparent 60%)"></div><div class="play"><i></i></div></div>
           <h3>Mal au cœur</h3>
           <div class="meta mono"><span>Clip officiel</span><span>2026</span></div>
         </a>
         <a class="card" href="https://www.youtube.com/watch?v=HgeK6044ZoQ" target="_blank" rel="noopener">
-          <div class="tile wide"><div class="shade" style="background:radial-gradient(circle at 30% 40%, #22252b, transparent 65%)"></div><div class="play"><i></i></div></div>
+          <div class="tile wide"><img class="thumb" src="https://i.ytimg.com/vi/HgeK6044ZoQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 30% 40%, #22252b, transparent 65%)"></div><div class="play"><i></i></div></div>
           <h3>Vaurien</h3>
           <div class="meta mono"><span>Clip officiel</span><span>2025</span></div>
         </a>
         <a class="card" href="https://www.youtube.com/watch?v=nRnMbvtVCh8" target="_blank" rel="noopener">
-          <div class="tile wide"><div class="shade" style="background:linear-gradient(160deg, #1c2230, transparent 70%)"></div><div class="play"><i></i></div></div>
+          <div class="tile wide"><img class="thumb" src="https://i.ytimg.com/vi/nRnMbvtVCh8/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:linear-gradient(160deg, #1c2230, transparent 70%)"></div><div class="play"><i></i></div></div>
           <h3>Ça paye</h3>
           <div class="meta mono"><span>Clip officiel</span><span>2025</span></div>
         </a>
