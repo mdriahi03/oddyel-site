@@ -122,9 +122,9 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .clips { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 
 /* singles : CCTF en grand, les trois autres empilés */
-.singles { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch; }
+.singles { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch; }
 .feature .tile .t { font-size: clamp(2.4rem, 5vw, 3.6rem); }
-.feature { width: min(100%, 600px, 69vh); }
+.feature { width: min(100% - 48px, 600px, 69vh); margin-left: 48px; }
 .feature h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
 .feature .tile:has(.thumb) .t { display: none; }
 .stack { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1rem; align-self: start; }
@@ -135,7 +135,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .row .info { display: grid; gap: .5rem; min-width: 0; }
 .row h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .row .meta { justify-content: flex-start; gap: 1.2rem; }
-@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } .feature { width: min(100%, 53vh); } }
+@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } .feature { width: min(100%, 53vh); margin-inline: auto; } }
 /* histoire */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--bg-2); }
