@@ -124,9 +124,11 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 
 /* dernière sortie */
 .release { position: relative; }
-.release > :not(.cloud) { position: relative; z-index: 1; }
+.singles { position: relative; }
+.release > :not(.cloud), .singles > :not(.cloud) { position: relative; z-index: 1; }
 .cloud { --ov: max(-2.5%, calc((100% - 100vw) / 2 + 10px)); position: absolute; top: -28px; left: var(--ov); width: calc(100% - 2 * var(--ov)); height: calc(100% + 56px); overflow: visible; pointer-events: none; z-index: 0; }
 .cloud path { fill: none; stroke: #808080; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+@media (min-width: 721px) { .singles { padding: clamp(4.5rem, 9vw, 7.5rem) 14% clamp(5.5rem, 11vw, 9rem) 6%; justify-content: center; align-items: center; } }
 @media (min-width: 721px) { .release { padding: clamp(3.5rem, 7vw, 5.5rem) 14% clamp(3.5rem, 7vw, 5.5rem) 6%; grid-template-columns: minmax(0, 400px) minmax(0, 440px); justify-content: center; gap: clamp(2rem, 4vw, 3.5rem); } }
 @media (max-width: 720px) { .cloud { display: none; } }
 .release { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
@@ -146,21 +148,9 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .clips { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 
 /* singles : CCTF en grand, les trois autres empilés */
-.singles { display: grid; grid-template-columns: auto clamp(40px, 5vw, 72px) minmax(0, 1fr); gap: clamp(.8rem, 1.6vw, 1.4rem); align-items: stretch; }
-.bolt { position: relative; align-self: stretch; }
-.singles { position: relative; }
-.storm { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; animation: flash 3s infinite .5s; }
-.storm polyline { fill: none; stroke: #fff; stroke-linejoin: miter; stroke-linecap: round; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(210,225,255,.85)) drop-shadow(0 0 20px rgba(180,200,255,.45)); }
-.storm .main { stroke-width: 3.2; }
-.storm .arm { stroke-width: 1.8; opacity: .9; }
-.storm .wrap { stroke-width: 1.3; opacity: .75; }
-.storm .frame { stroke-width: 2.2; opacity: .95; }
-.storm .small { stroke-width: 2; }
-.storm .twig { stroke-width: 1; opacity: .6; }
-@keyframes flash { 0%, 100% { opacity: .9; } 3% { opacity: .25; } 6% { opacity: 1; } 9% { opacity: .5; } 12% { opacity: 1; } 40% { opacity: .9; } }
-@media (prefers-reduced-motion: reduce) { .storm { animation: none; } }
+.singles { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch; }
 .feature .tile .t { font-size: clamp(2.4rem, 5vw, 3.6rem); }
-.feature { width: min(600px, 69vh, 44vw); margin-left: clamp(0px, 3vw, 48px); }
+.feature { width: min(520px, 62vh, 36vw); }
 .feature h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
 .feature .tile:has(.thumb) .t { display: none; }
 /* reflet brillant sur la pochette à la une */
@@ -176,7 +166,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .row .info { display: grid; gap: .5rem; min-width: 0; }
 .row h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .row .meta { justify-content: flex-start; gap: 1.2rem; }
-@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } .bolt, .storm { display: none; } .feature { width: min(100%, 53vh); margin-inline: auto; } }
+@media (max-width: 720px) { .singles { grid-template-columns: minmax(0, 1fr); } .feature { width: min(100%, 53vh); margin-inline: auto; } }
 /* histoire */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--bg-2); }
@@ -307,13 +297,18 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
         <a class="btn" href="https://www.youtube.com/channel/UCCOSb9a8y6nKI7l5LqojkQQ" target="_blank" rel="noopener"><svg class="ico ico-youtubemusic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg>Tout écouter ↗</a>
       </div>
       <div class="singles">
+        <svg class="cloud" viewBox="0 0 1000 430" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M38 300 C-5 290 -5 200 40 190 C10 120 60 40 150 38 C180 -10 330 -15 360 30 C400 -20 560 -22 590 26 C640 -15 770 -10 790 34 C870 20 930 100 905 170 Q955 200 998 185 Q960 250 905 290 C935 360 880 430 800 408 C760 445 640 445 610 405 C570 445 440 445 410 405 C370 445 240 445 210 400 C140 435 30 400 38 300 Z"/>
+          <path d="M360 30 C340 92 432 104 428 58"/>
+          <path d="M410 405 C394 350 474 342 470 382"/>
+          <path d="M905 290 C858 282 846 228 884 222"/>
+          <path d="M150 38 C150 90 210 100 222 72"/>
+        </svg>
         <a class="card feature" href="https://www.youtube.com/playlist?list=OLAK5uy_kTsS3x2YNRN7t3tsjQJlKS4nBywECKs5w" target="_blank" rel="noopener">
           <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/E8oZeDWKo50/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:linear-gradient(160deg, #1c2230, transparent 70%)"></div><div class="n mono"><span>À la une</span><span>2026</span></div><div class="t">On side<br>(CCTF)</div></div>
           <h3>On side (CCTF)</h3>
           <div class="meta mono"><span>Single</span><span>2026</span></div>
         </a>
-        <div class="bolt" aria-hidden="true"></div>
-        <svg class="storm" aria-hidden="true"></svg>
         <div class="stack">
           <a class="card row" href="https://www.youtube.com/watch?v=9F3dRooPpqg" target="_blank" rel="noopener">
             <div class="tile"><img class="thumb" src="https://i.ytimg.com/vi/9F3dRooPpqg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="shade" style="background:radial-gradient(circle at 75% 30%, rgba(163,36,46,.35), transparent 60%)"></div><div class="n mono"><span>03</span><span>2026</span></div><div class="t">Mal au cœur</div></div>
@@ -442,98 +437,6 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
   nav.addEventListener('click', e => { if (e.target.closest('a') && mq.matches) setMenu(false); });
 
 
-  // éclair qui entoure les singles
-  const storm = document.querySelector('.storm');
-  if (storm) {
-    const box = storm.parentElement;
-    const jag = (pts, amp, step) => {
-      const out = [pts[0]];
-      for (let i = 1; i < pts.length; i++) {
-        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
-        const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(len / step));
-        const nx = -(y1 - y0) / (len || 1), ny = (x1 - x0) / (len || 1);
-        for (let k = 1; k <= n; k++) {
-          const t = k / n, o = k === n ? 0 : (Math.random() * 2 - 1) * amp;
-          out.push([x0 + (x1 - x0) * t + nx * o, y0 + (y1 - y0) * t + ny * o]);
-        }
-      }
-      return out;
-    };
-    const line = (pts, cls) => `<polyline class="${cls}" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>`;
-    const around = (r, pad, startSide) => {
-      const L = r.left - pad, R = r.right + pad, T = r.top - pad, B = r.bottom + pad;
-      return startSide === 'right' ? [[R, T], [L, T], [L, B], [R, B], [R, T + (B - T) * .35]] : [[L, B], [R, B], [R, T], [L, T], [L, B - (B - T) * .35]];
-    };
-    const draw = () => {
-      const bolt = box.querySelector('.bolt');
-      if (!bolt || getComputedStyle(bolt).display === 'none') { storm.innerHTML = ''; return; }
-      const o = box.getBoundingClientRect();
-      const rel = el => { const r = el.getBoundingClientRect(); return { left: r.left - o.left, right: r.right - o.left, top: r.top - o.top, bottom: r.bottom - o.top }; };
-      const b = rel(bolt), cx = (b.left + b.right) / 2;
-      const f = rel(box.querySelector('.feature .tile'));
-      const rows = [...box.querySelectorAll('.row .tile')].map(rel);
-      const wrapEl = box.parentElement, cs = getComputedStyle(wrapEl), w = rel(wrapEl);
-      const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
-      const F = { left: w.left + pl - Math.min(14, pl - 8), right: w.right - pr + Math.min(14, pr - 8), top: w.top - 22, bottom: Math.max(rel(box).bottom, rel(box.querySelector('.feature')).bottom) + 26 };
-      const top = F.top, bot = F.bottom;
-      let svg = '';
-      // petit éclair en zigzag
-      const mini = (x, y, len, cls) => {
-        const segs = 3 + Math.floor(Math.random() * 3), pts = [[x, y]];
-        for (let k = 1; k <= segs; k++) pts.push([x + (k % 2 ? 1 : -1) * (3 + Math.random() * 7), y + len * k / segs]);
-        let out = line(pts, cls);
-        if (Math.random() < .6) { const q = pts[1 + Math.floor(Math.random() * (segs - 1))], d = Math.random() < .5 ? -1 : 1;
-          out += line(jag([q, [q[0] + d * (7 + Math.random() * 10), q[1] + 8 + Math.random() * 12]], 2, 6), 'twig'); }
-        return out;
-      };
-      // plein de petits éclairs au milieu (à la place du grand)
-      const n = Math.max(4, Math.round((bot - top) / 80));
-      for (let i = 0; i < n; i++) {
-        const y = top + 24 + i * (bot - top - 70) / n + Math.random() * 18;
-        svg += mini(cx + (Math.random() - .5) * 22, y, 30 + Math.random() * 34, 'small');
-      }
-      // contour du carré CCTF
-      svg += line(jag([[f.right + 8, f.top - 8], ...around(f, 8, 'right').slice(1)], 5, 22), 'wrap');
-      // contour des trois singles + petits éclairs à leur droite
-      rows.forEach(r => {
-        const y = (r.top + r.bottom) / 2;
-        svg += line(jag([[r.left - 6, y], [r.left - 6, r.bottom + 6], [r.right + 6, r.bottom + 6], [r.right + 6, r.top - 6], [r.left - 6, r.top - 6], [r.left - 6, y - 12]], 4, 16), 'wrap');
-        svg += line(jag([[r.right + 6, r.top - 6], [r.right + 40, r.top - 22]], 5, 10), 'twig');
-      });
-      [...box.querySelectorAll('.row')].forEach(el => {
-        const rc = rel(el), info = el.querySelector('.info'), h3 = info && info.querySelector('h3');
-        const textR = Math.max(...[...(info ? info.children : [])].map(c => { const r = c.getBoundingClientRect(); const range = document.createRange(); range.selectNodeContents(c); return range.getBoundingClientRect().right - o.left; }), rc.left);
-        const x0 = textR + 26, x1 = rc.right - 16;
-        if (x1 - x0 < 30) return;
-        const k = Math.max(1, Math.min(3, Math.floor((x1 - x0) / 45)));
-        for (let i = 0; i < k; i++) svg += mini(x0 + (i + .5) * (x1 - x0) / k + (Math.random() - .5) * 14, rc.top + 4 + Math.random() * Math.max(10, rc.bottom - rc.top - 50), 24 + Math.random() * 24, 'small');
-      });
-      // cadre d'éclairs autour de toute la section
-      // contour découpé en plusieurs éclairs séparés
-      const per = [[F.left, F.top], [F.right, F.top], [F.right, F.bottom], [F.left, F.bottom], [F.left, F.top]];
-      const lens = per.slice(1).map((p, i) => Math.hypot(p[0] - per[i][0], p[1] - per[i][1])), total = lens.reduce((x, y) => x + y, 0);
-      const ptAt = d => { for (let i = 0; i < lens.length; i++) { if (d <= lens[i]) { const t = d / lens[i]; return [per[i][0] + (per[i + 1][0] - per[i][0]) * t, per[i][1] + (per[i + 1][1] - per[i][1]) * t]; } d -= lens[i]; } return per[0]; };
-      let dist = Math.random() * 40;
-      while (dist < total - 40) {
-        const segLen = 70 + Math.random() * 130, end = Math.min(total - 10, dist + segLen), pts = [ptAt(dist)];
-        let acc = 0; lens.forEach((l, i) => { acc += l; if (acc > dist && acc < end) pts.push(per[i + 1]); });
-        pts.push(ptAt(end));
-        svg += line(jag(pts, 6, 16), 'frame');
-        dist = end + 30 + Math.random() * 50;
-      }
-      const edge = () => { const side = Math.floor(Math.random() * 4), t = Math.random();
-        return side === 0 ? [[F.left + (F.right - F.left) * t, F.top], [0, -1]] : side === 1 ? [[F.right, F.top + (F.bottom - F.top) * t], [1, 0]] : side === 2 ? [[F.left + (F.right - F.left) * t, F.bottom], [0, 1]] : [[F.left, F.top + (F.bottom - F.top) * t], [-1, 0]]; };
-      for (let k = 0; k < 10; k++) { const [p, [dx, dy]] = edge(), L = 14 + Math.random() * 26, side = (Math.random() - .5) * L;
-        svg += line(jag([p, [p[0] + dx * L + dy * side, p[1] + dy * L + dx * side]], 4, 8), 'twig'); }
-      for (let k = 0; k < 6; k++) { const [p, [dx, dy]] = edge(), L = 20 + Math.random() * 30, side = (Math.random() - .5) * L * 1.4;
-        svg += line(jag([p, [p[0] - dx * L + dy * side, p[1] - dy * L + dx * side]], 4, 9), 'twig'); }
-      storm.innerHTML = svg;
-    };
-    draw();
-    addEventListener('resize', draw);
-    addEventListener('load', draw);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(draw, 3000);
-  }
 
   // panneau écouter
   const dlg = document.getElementById('listen');
