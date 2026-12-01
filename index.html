@@ -159,6 +159,8 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 /* reflet brillant sur la pochette à la une */
 .feature .tile::before, .release .tile::before, .clips .tile::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 70% 55% at 0% 0%, rgba(255,255,255,.07) 0%, rgba(255,255,255,.02) 50%, transparent 75%); }
 .feature .tile::after, .release .tile::after, .clips .tile::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; z-index: 3; pointer-events: none; background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.05) 35%, rgba(255,255,255,.32) 50%, rgba(255,255,255,.05) 65%, transparent 100%); transform: translateX(-140%) skewX(-12deg); animation: shine 3s ease-in-out infinite .5s; }
+.clips .tile::after { background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.03) 35%, rgba(255,255,255,.16) 50%, rgba(255,255,255,.03) 65%, transparent 100%); }
+.clips .tile::before { opacity: .5; }
 .clips .card:nth-child(1) .tile::after { animation-delay: .2s; }
 .clips .card:nth-child(2) .tile::after { animation-delay: 1.2s; }
 .clips .card:nth-child(3) .tile::after { animation-delay: 2.2s; }
