@@ -256,10 +256,10 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .site-footer { border-top: 1px solid var(--line); padding-block: clamp(3.5rem, 8vw, 6rem) 2rem; }
 .site-footer { position: relative; overflow: hidden; }
 .site-footer .wrap { position: relative; }
-.footer-photo { position: absolute; top: -20px; right: 0; width: min(46%, 560px); height: auto; max-width: 100%; z-index: 0; pointer-events: none; opacity: .5; filter: contrast(1.05);
+.footer-photo { position: absolute; top: -20px; right: 0; width: min(46%, 560px); height: auto; max-width: 100%; z-index: 0; pointer-events: none; opacity: .75; filter: contrast(1.08) brightness(1.05);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 95%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 35%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 95%); mask-composite: intersect; }
 .footer-wordmark, .footer-grid, .footer-bottom, .credit { position: relative; z-index: 1; }
-@media (max-width: 720px) { .footer-photo { width: 75%; opacity: .35; } }
+@media (max-width: 720px) { .footer-photo { width: 75%; opacity: .5; } }
 .footer-wordmark { font: 900 clamp(4.5rem, 22vw, 16rem)/.8 var(--display); text-transform: uppercase; margin: 0 0 3.5rem; color: var(--bg-3); }
 .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .footer-grid h4 { margin: 0 0 1.1rem; color: var(--muted); }
