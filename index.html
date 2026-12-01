@@ -69,6 +69,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .mini { position: fixed; z-index: 56; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: min(300px, calc(100vw - 28px)); background: var(--bg-2); border: 1px solid rgba(233,231,227,.18); box-shadow: 0 20px 50px rgba(0,0,0,.8); animation: petal-in .4s ease both; }
 .mini-video { aspect-ratio: 16 / 9; background: #000; }
 .mini-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mini.is-spotify .mini-video { aspect-ratio: auto; height: 152px; background: var(--bg-2); }
 .mini-bar { display: flex; align-items: center; gap: .3rem; padding: .45rem .5rem; }
 .mini-bar button { background: none; border: 0; color: var(--fg); font-size: 1.6rem; line-height: 1; width: 34px; height: 34px; cursor: pointer; border-radius: 50%; flex: none; }
 .mini-bar button:hover { background: rgba(233,231,227,.1); }
@@ -553,11 +554,14 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 
 
   // bulle "Lancer un son" + mini lecteur
-  const tracks = [['Mal au cœur','9F3dRooPpqg'],['Vaurien','HgeK6044ZoQ'],['Ça paye','nRnMbvtVCh8']];
+  const tracks = [['Mal au cœur','9F3dRooPpqg'],['Vaurien','HgeK6044ZoQ'],['Ça paye','nRnMbvtVCh8'],['On side (CCTF)','sp:6lZUo04QCjASWBTAAn7jfa']];
   const petal = document.getElementById('petal'), mini = document.getElementById('mini'), frame = document.getElementById('mini-frame'), mTitle = document.getElementById('mini-title');
   let cur = -1, closed = false;
   const play = i => { cur = (i + tracks.length) % tracks.length; mTitle.textContent = tracks[cur][0];
-    frame.src = 'https://www.youtube.com/embed/' + tracks[cur][1] + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&fs=0'; };
+    const id = tracks[cur][1], sp = id.startsWith('sp:');
+    mini.classList.toggle('is-spotify', sp);
+    frame.src = sp ? 'https://open.spotify.com/embed/track/' + id.slice(3) + '?utm_source=generator&theme=0'
+                   : 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&fs=0'; };
   const onScroll = () => { if (!closed && mini.hidden && scrollY > 120) petal.hidden = false; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   petal.addEventListener('click', () => { petal.hidden = true; mini.hidden = false; play(Math.floor(Math.random() * tracks.length)); });
