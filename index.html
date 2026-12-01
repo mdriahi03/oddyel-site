@@ -204,6 +204,17 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .spot.bl { left: 6px; bottom: 6px; --r: 315deg; --d: 3.3s; }
 .spot::before { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #e9e7e3 45%, rgba(233,231,227,0) 70%); box-shadow: 0 0 12px 4px rgba(255,255,255,.8), 0 0 32px 10px rgba(255,255,255,.3); opacity: 1; }
 .spot::after { content: ""; position: absolute; left: 0; top: -55px; width: 170px; height: 110px; transform-origin: 0 50%; transform: rotate(var(--r)); background: radial-gradient(ellipse 100% 60% at 0% 50%, rgba(255,255,255,.28) 0%, rgba(255,255,255,.09) 45%, rgba(255,255,255,0) 75%); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); filter: blur(7px); mix-blend-mode: screen; opacity: 1; }
+/* galerie It's Showtime : damier en zigzag */
+.showtime-title { text-align: center; display: flex; justify-content: center; align-items: center; gap: clamp(.8rem, 2vw, 1.6rem); margin: 0 0 clamp(2.5rem, 6vw, 4.5rem); }
+.showtime-title .star { font-size: .5em; color: var(--fg); text-shadow: 0 0 10px rgba(255,255,255,.8), 0 0 24px rgba(255,255,255,.35); }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem); padding-bottom: clamp(4rem, 12vw, 10rem); }
+.shot { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-2); border: 1px solid rgba(233,231,227,.14); box-shadow: 0 24px 50px -20px rgba(0,0,0,.9); transition: transform .5s, border-color .5s; }
+.shot:nth-child(even) { transform: translateY(clamp(3rem, 12vw, 10rem)); }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.9) contrast(1.05); transition: transform .8s ease, filter .6s ease; }
+.shot:hover { border-color: rgba(233,231,227,.5); }
+.shot:hover img { transform: scale(1.05); filter: brightness(1.02) contrast(1.08); }
+@media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 5rem; } .shot:nth-child(even) { transform: translateY(5rem); } }
+@media (prefers-reduced-motion: reduce) { .shot, .shot img { transition: none; } }
 /* histoire */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .portrait { position: relative; margin: 14px; aspect-ratio: 4 / 5; max-width: calc(100% - 28px); overflow: hidden; background: var(--bg-2); border: 1px solid rgba(233,231,227,.22); outline: 1px solid rgba(233,231,227,.4); outline-offset: 10px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); }
@@ -421,6 +432,18 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
           <h3>Ça paye</h3>
           <div class="meta mono"><span>Clip officiel</span><span>2025</span></div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="showtime">
+    <div class="wrap">
+      <h2 class="showtime-title"><span class="star" aria-hidden="true">✦</span> It’s Showtime <span class="star" aria-hidden="true">✦</span></h2>
+      <div class="gallery">
+        <figure class="shot"><img src="/gallery/1.jpg" alt="Oddyel assis, t-shirt rayé vert et blanc, lunettes noires" loading="lazy" style="object-position:50% 30%"></figure>
+        <figure class="shot"><img src="/gallery/2.jpg" alt="Portrait d’Oddyel en t-shirt noir, chaîne argentée" loading="lazy" style="object-position:50% 35%"></figure>
+        <figure class="shot"><img src="/gallery/3.jpg" alt="Oddyel en studio, devant son ordinateur, panneau ON AIR" loading="lazy" style="object-position:45% 55%"></figure>
+        <figure class="shot"><img src="/gallery/4.jpg" alt="Oddyel et deux amis devant une barre d’immeubles, en noir et blanc" loading="lazy" style="object-position:62% 62%"></figure>
       </div>
     </div>
   </section>
