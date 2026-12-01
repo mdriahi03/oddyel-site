@@ -132,7 +132,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 @keyframes hint-move { 0% { transform: translate(70px, 60px) scale(1); opacity: 0; } 15% { opacity: 1; } 45% { transform: translate(2px, 2px) scale(1); } 52% { transform: translate(2px, 2px) scale(.82); } 60% { transform: translate(2px, 2px) scale(1); } 85% { transform: translate(2px, 2px); opacity: 1; } 100% { transform: translate(2px, 2px); opacity: 0; } }
 .release .play i { animation: hint-click 2.8s ease-in-out infinite; }
 @keyframes hint-click { 0%, 48% { box-shadow: 0 0 0 0 rgba(255,255,255,0); background: rgba(3,3,4,.45); } 53% { box-shadow: 0 0 0 4px rgba(255,255,255,.35); background: var(--red); } 75% { box-shadow: 0 0 0 22px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 22px rgba(255,255,255,0); background: rgba(3,3,4,.45); } }
-a:hover .play .hint { display: none; }
+@media (hover: hover) { a:hover .play .hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .play .hint { animation: none; transform: translate(8px, 8px); } .release .play i { animation: none; } }
 /* dernière sortie */
 .release { position: relative; }
