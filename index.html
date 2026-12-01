@@ -274,6 +274,12 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 .ico-tiktok { fill: #ffffff; filter: drop-shadow(-1px -1px 0 #25f4ee) drop-shadow(1px 1px 0 #fe2c55); }
 .btn-primary .ico, .btn:hover .ico { filter: none; }
 /* prochaine date */
+.btn-date { position: relative; overflow: hidden; animation: date-nudge 3.2s ease-in-out infinite; }
+.btn-date::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(105deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-18deg); animation: date-shine 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes date-shine { 0%, 55% { left: -60%; } 80%, 100% { left: 130%; } }
+@keyframes date-nudge { 0%, 70%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233,231,227,0); } 76% { transform: scale(1.04); box-shadow: 0 0 0 4px rgba(233,231,227,.25); } 84% { transform: scale(1); box-shadow: 0 0 0 14px rgba(233,231,227,0); } }
+.btn-date:hover { animation: none; }
+@media (prefers-reduced-motion: reduce) { .btn-date, .btn-date::after { animation: none; } }
 .btn-date .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(163,36,46,.7); animation: live 1.8s infinite; flex: none; }
 @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(220,40,55,.7); } 70% { box-shadow: 0 0 0 9px rgba(220,40,55,0); } 100% { box-shadow: 0 0 0 0 rgba(220,40,55,0); } }
 .event-panel { width: min(100%, 860px); max-height: calc(100vh - 32px); overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem; align-items: center; padding: 1.4rem; }
