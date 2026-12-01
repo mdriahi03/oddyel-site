@@ -228,6 +228,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 /* galerie It's Showtime : damier en zigzag */
 .showtime-title { text-align: center; display: flex; justify-content: center; align-items: center; gap: clamp(.8rem, 2vw, 1.6rem); margin: 0 0 clamp(2.5rem, 6vw, 4.5rem); }
 .showtime-title .star { font-size: .5em; color: var(--fg); text-shadow: 0 0 10px rgba(255,255,255,.8), 0 0 24px rgba(255,255,255,.35); }
+.showtime-quote { margin: clamp(1.8rem, 3.5vw, 3rem) 0 0; text-align: center; font: italic 400 clamp(.85rem, 1.6vw, 1rem)/1.5 var(--body); color: var(--muted); letter-spacing: .02em; opacity: .85; }
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem); padding-bottom: clamp(4rem, 12vw, 10rem); }
 .shot { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-2); border: 1px solid rgba(233,231,227,.14); box-shadow: 0 24px 50px -20px rgba(0,0,0,.9); transition: transform .5s, border-color .5s; }
 .shot:nth-child(even) { transform: translateY(clamp(3rem, 12vw, 10rem)); }
@@ -493,6 +494,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
         <figure class="shot"><img src="/gallery/2.jpg" alt="Portrait d’Oddyel en t-shirt noir, chaîne argentée" loading="lazy" style="object-position:50% 35%"></figure>
         <figure class="shot"><img src="/gallery/5.jpg" alt="Oddyel de dos, regard baissé, en noir et blanc" loading="lazy" style="object-position:56% 40%"></figure>
       </div>
+      <p class="showtime-quote">On trime aujourd’hui, pour être large demain.</p>
     </div>
   </section>
 
