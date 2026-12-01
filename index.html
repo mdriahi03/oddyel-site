@@ -515,7 +515,7 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
   <span>Lancer<br>un son</span>
 </button>
 <div class="mini" id="mini" hidden role="region" aria-label="Lecteur">
-  <div class="mini-video"><iframe id="mini-frame" title="Clip d’Oddyel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <div class="mini-video"><iframe id="mini-frame" title="Clip d’Oddyel" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <div class="mini-bar">
     <button type="button" id="mini-prev" aria-label="Son précédent">‹</button>
     <div class="mini-title"><span class="mono">En écoute</span><strong id="mini-title"></strong></div>
@@ -553,11 +553,11 @@ a:hover .play i { background: var(--red); border-color: var(--red); }
 
 
   // bulle "Lancer un son" + mini lecteur
-  const tracks = [['Mal au cœur','9F3dRooPpqg'],['Vaurien','HgeK6044ZoQ'],['Ça paye','nRnMbvtVCh8'],['On side (CCTF)','E8oZeDWKo50']];
+  const tracks = [['Mal au cœur','9F3dRooPpqg'],['Vaurien','HgeK6044ZoQ'],['Ça paye','nRnMbvtVCh8']];
   const petal = document.getElementById('petal'), mini = document.getElementById('mini'), frame = document.getElementById('mini-frame'), mTitle = document.getElementById('mini-title');
   let cur = -1, closed = false;
   const play = i => { cur = (i + tracks.length) % tracks.length; mTitle.textContent = tracks[cur][0];
-    frame.src = 'https://www.youtube.com/embed/' + tracks[cur][1] + '?autoplay=1&playsinline=1&rel=0&modestbranding=1'; };
+    frame.src = 'https://www.youtube.com/embed/' + tracks[cur][1] + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&fs=0'; };
   const onScroll = () => { if (!closed && mini.hidden && scrollY > 120) petal.hidden = false; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   petal.addEventListener('click', () => { petal.hidden = true; mini.hidden = false; play(Math.floor(Math.random() * tracks.length)); });
