@@ -83,9 +83,9 @@ main, .site-footer { position: relative; z-index: 1; }
 .mini-bar .mini-x { font-size: 1.3rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .petal, .petal svg, .mini { animation: none; } }
 /* personnage animé qui rappe */
-.stage { position: fixed; z-index: 56; right: max(10px, env(safe-area-inset-right, 0px)); bottom: max(6px, env(safe-area-inset-bottom, 0px)); display: flex; align-items: flex-end; gap: .4rem; pointer-events: none; animation: petal-in .45s ease both; }
+.stage { position: fixed; z-index: 56; right: max(4px, env(safe-area-inset-right, 0px)); bottom: max(2px, env(safe-area-inset-bottom, 0px)); display: flex; align-items: flex-end; gap: 0; pointer-events: none; animation: petal-in .45s ease both; }
 .stage > * { pointer-events: auto; }
-.rapper { width: clamp(150px, 17vw, 220px); aspect-ratio: 603 / 843; filter: drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 18px 24px rgba(0,0,0,.7)); }
+.rapper { width: clamp(84px, 9vw, 112px); aspect-ratio: 603 / 843; filter: drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 18px 24px rgba(0,0,0,.7)); }
 .rapper svg { width: 100%; height: 100%; overflow: visible; display: block; }
 .rapper .bob, .rapper .head, .rapper .arm { transform-box: view-box; }
 .rapper .bob { transform-origin: 300px 843px; }
@@ -104,15 +104,15 @@ main, .site-footer { position: relative; z-index: 1; }
 .stage.playing .waves i:nth-child(3) { animation-delay: 1.8s; }
 .stage.playing .waves i:nth-child(4) { animation-delay: 2.7s; }
 @keyframes r-wave { 0% { transform: scale(.4); opacity: .55; } 100% { transform: scale(60); opacity: 0; } }
-.stage-ctrl { position: relative; display: grid; justify-items: center; gap: .3rem; padding: 1.6rem .6rem .7rem; margin-bottom: 12%; }
-.stage-label { color: var(--muted); font-size: .58rem; }
-.stage-title { font: 800 1.05rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .03em; text-align: center; max-width: 9.5rem; text-shadow: 0 2px 10px rgba(0,0,0,.9); }
-.stage-btns { display: flex; gap: .35rem; align-items: center; margin-top: .25rem; }
-.stage-btns button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(233,231,227,.35); background: rgba(3,3,4,.7); color: var(--fg); font-size: 1.3rem; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background .2s, border-color .2s, transform .15s; }
-.stage-btns button.is-main { width: 46px; height: 46px; font-size: .9rem; letter-spacing: -.1em; background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.stage-ctrl { position: relative; display: grid; justify-items: center; gap: .15rem; padding: 1.1rem 0 .3rem; margin: 0 0 6px -4px; }
+.stage-label { display: none; }
+.stage-title { font: 800 .8rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .03em; text-align: center; max-width: 6.5rem; text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+.stage-btns { display: flex; gap: .2rem; align-items: center; margin-top: .15rem; }
+.stage-btns button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(233,231,227,.35); background: rgba(3,3,4,.7); color: var(--fg); font-size: 1rem; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background .2s, border-color .2s, transform .15s; }
+.stage-btns button.is-main { width: 34px; height: 34px; font-size: .7rem; letter-spacing: -.1em; background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .stage-btns button:hover { border-color: var(--fg); }
 .stage-btns button:active { transform: scale(.94); }
-.stage-x { position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(125,129,135,.35); color: #b9bcc1; font-size: 1rem; line-height: 1; cursor: pointer; }
+.stage-x { position: absolute; top: 0; right: 0; width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 0; background: rgba(125,129,135,.35); color: #b9bcc1; font-size: .8rem; line-height: 1; cursor: pointer; }
 .stage-x:hover { background: rgba(125,129,135,.6); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .stage.playing .bob, .stage.playing .head, .stage.playing .arm, .stage.playing .waves i { animation: none; } }
 /* ---------- en-tête ---------- */
