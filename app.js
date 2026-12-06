@@ -62,7 +62,8 @@
   // personnage qui rappe : fichiers audio hébergés sur le site (/sons/…)
   // start = seconde où il commence à rapper ; chaque extrait dure CLIP secondes
   const SONGS = window.ODDYEL_SONGS || [
-    // { t: 'Mal au cœur', src: '/sons/mal-au-coeur.mp3', start: 0 },
+    { t: 'Mal au cœur', src: '/sons/mal-au-coeur.mp3', start: 0 },
+    { t: 'On side (CCTF)', src: '/sons/on-side.mp3', start: 0 },
   ];
   const stage = document.getElementById('stage'), audio = document.getElementById('stage-audio'), sTitle = document.getElementById('stage-title'), sPlay = document.getElementById('stage-play'), mouth = document.getElementById('mouth');
   let sCur = -1, actx = null, analyser = null, buf = null, raf = 0;
