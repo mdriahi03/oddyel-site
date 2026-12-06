@@ -57,9 +57,49 @@
     if (tr.sp) loadSpotify(tr);
     else frame.src = 'https://www.youtube.com/embed/' + tr.yt + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&fs=0&start=' + tr.start + '&end=' + (tr.start + CLIP);
   };
-  const onScroll = () => { if (!closed && mini.hidden && scrollY > 120) petal.hidden = false; };
+  const onScroll = () => { if (!closed && mini.hidden && document.getElementById('stage').hidden && scrollY > 120) petal.hidden = false; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  petal.addEventListener('click', () => { petal.hidden = true; mini.hidden = false; play(Math.floor(Math.random() * tracks.length)); });
+  // personnage qui rappe : fichiers audio hébergés sur le site (/sons/…)
+  // start = seconde où il commence à rapper ; chaque extrait dure CLIP secondes
+  const SONGS = window.ODDYEL_SONGS || [
+    // { t: 'Mal au cœur', src: '/sons/mal-au-coeur.mp3', start: 0 },
+  ];
+  const stage = document.getElementById('stage'), audio = document.getElementById('stage-audio'), sTitle = document.getElementById('stage-title'), sPlay = document.getElementById('stage-play'), mouth = document.getElementById('mouth');
+  let sCur = -1, actx = null, analyser = null, buf = null, raf = 0;
+  const setPlaying = on => { stage.classList.toggle('playing', on); sPlay.textContent = on ? '❚❚' : '▶'; sPlay.setAttribute('aria-label', on ? 'Pause' : 'Lecture'); };
+  const placeWaves = () => { const r = document.querySelector('#rapper svg').getBoundingClientRect(); stage.style.setProperty('--mx', (r.left + r.width * .435) + 'px'); stage.style.setProperty('--my', (r.top + r.height * .268) + 'px'); };
+  const lips = () => {
+    let lvl = 0;
+    if (analyser) { analyser.getByteTimeDomainData(buf); let sum = 0; for (let k = 0; k < buf.length; k++) { const v = (buf[k] - 128) / 128; sum += v * v; } lvl = Math.min(1, Math.sqrt(sum / buf.length) * 4); }
+    mouth.setAttribute('ry', (2 + lvl * 9).toFixed(1));
+    const sg = SONGS[sCur]; if (sg && audio.currentTime >= sg.start + CLIP) { audio.pause(); }
+    raf = requestAnimationFrame(lips);
+  };
+  const ensureAudio = () => {
+    if (actx) return;
+    try { actx = new (window.AudioContext || window.webkitAudioContext)(); const srcNode = actx.createMediaElementSource(audio); analyser = actx.createAnalyser(); analyser.fftSize = 512; buf = new Uint8Array(analyser.fftSize); srcNode.connect(analyser); analyser.connect(actx.destination); } catch (e) { analyser = null; }
+  };
+  const playSong = i => {
+    sCur = (i + SONGS.length) % SONGS.length; const sg = SONGS[sCur];
+    sTitle.textContent = sg.t; audio.src = sg.src;
+    audio.addEventListener('loadedmetadata', () => { audio.currentTime = sg.start || 0; }, { once: true });
+    ensureAudio(); if (actx && actx.state === 'suspended') actx.resume();
+    audio.play().catch(() => setPlaying(false));
+  };
+  audio.addEventListener('play', () => { setPlaying(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(lips); });
+  audio.addEventListener('pause', () => { setPlaying(false); cancelAnimationFrame(raf); mouth.setAttribute('ry', '2'); });
+  audio.addEventListener('ended', () => playSong(sCur + 1));
+  sPlay.addEventListener('click', () => { if (audio.paused) { const sg = SONGS[sCur]; if (sg && audio.currentTime >= sg.start + CLIP) audio.currentTime = sg.start || 0; audio.play(); } else audio.pause(); });
+  document.getElementById('stage-prev').addEventListener('click', () => playSong(sCur - 1));
+  document.getElementById('stage-next').addEventListener('click', () => playSong(sCur + 1));
+  document.getElementById('stage-close').addEventListener('click', () => { audio.pause(); stage.hidden = true; petal.hidden = false; });
+  addEventListener('resize', () => { if (!stage.hidden) placeWaves(); });
+
+  petal.addEventListener('click', () => {
+    petal.hidden = true;
+    if (SONGS.length) { stage.hidden = false; placeWaves(); playSong(Math.floor(Math.random() * SONGS.length)); }
+    else { mini.hidden = false; play(Math.floor(Math.random() * tracks.length)); }
+  });
   document.getElementById('mini-prev').addEventListener('click', () => play(cur - 1));
   document.getElementById('mini-next').addEventListener('click', () => play(cur + 1));
   document.getElementById('mini-close').addEventListener('click', () => { stopAll(); mini.hidden = true; petal.hidden = false; });
