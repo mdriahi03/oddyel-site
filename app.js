@@ -73,7 +73,6 @@
     let lvl = 0;
     if (analyser) { analyser.getByteTimeDomainData(buf); let sum = 0; for (let k = 0; k < buf.length; k++) { const v = (buf[k] - 128) / 128; sum += v * v; } lvl = Math.min(1, Math.sqrt(sum / buf.length) * 4); }
     mouth.setAttribute('ry', (2 + lvl * 9).toFixed(1));
-    const sg = SONGS[sCur]; if (sg && audio.currentTime >= sg.start + CLIP) { audio.pause(); }
     raf = requestAnimationFrame(lips);
   };
   const ensureAudio = () => {
@@ -90,7 +89,7 @@
   audio.addEventListener('play', () => { setPlaying(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(lips); });
   audio.addEventListener('pause', () => { setPlaying(false); cancelAnimationFrame(raf); mouth.setAttribute('ry', '2'); });
   audio.addEventListener('ended', () => playSong(sCur + 1));
-  sPlay.addEventListener('click', () => { if (audio.paused) { const sg = SONGS[sCur]; if (sg && audio.currentTime >= sg.start + CLIP) audio.currentTime = sg.start || 0; audio.play(); } else audio.pause(); });
+  sPlay.addEventListener('click', () => { if (audio.paused) audio.play(); else audio.pause(); });
   document.getElementById('stage-prev').addEventListener('click', () => playSong(sCur - 1));
   document.getElementById('stage-next').addEventListener('click', () => playSong(sCur + 1));
   document.getElementById('stage-close').addEventListener('click', () => { audio.pause(); stage.hidden = true; petal.hidden = false; });
