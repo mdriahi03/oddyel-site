@@ -65,14 +65,24 @@
     { t: 'Mal au cœur', src: '/sons/mal-au-coeur.mp3', start: 0 },
     { t: 'On side (CCTF)', src: '/sons/on-side.mp3', start: 0 },
   ];
-  const stage = document.getElementById('stage'), audio = document.getElementById('stage-audio'), sTitle = document.getElementById('stage-title'), sPlay = document.getElementById('stage-play'), mouth = document.getElementById('mouth');
+  const stage = document.getElementById('stage'), audio = document.getElementById('stage-audio'), sTitle = document.getElementById('stage-title'), sPlay = document.getElementById('stage-play'), rapperImg = document.getElementById('rapper-img'), notes = document.getElementById('notes');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let derniereNote = 0;
   let sCur = -1, actx = null, analyser = null, buf = null, raf = 0;
-  const setPlaying = on => { stage.classList.toggle('playing', on); sPlay.textContent = on ? '❚❚' : '▶'; sPlay.setAttribute('aria-label', on ? 'Pause' : 'Lecture'); };
-  const placeWaves = () => { const r = document.querySelector('#rapper svg').getBoundingClientRect(); stage.style.setProperty('--mx', (r.left + r.width * .435) + 'px'); stage.style.setProperty('--my', (r.top + r.height * .268) + 'px'); };
+  const setPlaying = on => { stage.classList.toggle('playing', on); rapperImg.src = on && !calme ? '/perso/rappe.webp' : '/perso/repos.png'; sPlay.textContent = on ? '❚❚' : '▶'; sPlay.setAttribute('aria-label', on ? 'Pause' : 'Lecture'); };
+  const placeWaves = () => { const r = rapperImg.getBoundingClientRect(); stage.style.setProperty('--mx', (r.left + r.width * .435) + 'px'); stage.style.setProperty('--my', (r.top + r.height * .268) + 'px'); };
   const lips = () => {
     let lvl = 0;
     if (analyser) { analyser.getByteTimeDomainData(buf); let sum = 0; for (let k = 0; k < buf.length; k++) { const v = (buf[k] - 128) / 128; sum += v * v; } lvl = Math.min(1, Math.sqrt(sum / buf.length) * 4); }
-    mouth.setAttribute('ry', (2 + lvl * 9).toFixed(1));
+    // une note de musique sort de la bouche / du micro quand le son tape
+    const t = performance.now();
+    if (!calme && t - derniereNote > (analyser ? 300 : 550) && (!analyser || lvl > .18)) {
+      derniereNote = t;
+      const n = document.createElement('span'), micro = Math.random() < .5;
+      n.textContent = ['♪', '♫', '♪', '♬'][Math.floor(Math.random() * 4)];
+      n.style.cssText = '--x:' + (micro ? 37 : 45) + '%;--y:' + (micro ? 23 : 27) + '%;--dx:' + Math.round(-30 + Math.random() * 46) + 'px;--r:' + Math.round(-30 + Math.random() * 60) + 'deg;--s:' + Math.round(13 + Math.random() * 9) + 'px';
+      notes.appendChild(n); n.addEventListener('animationend', () => n.remove());
+    }
     raf = requestAnimationFrame(lips);
   };
   const ensureAudio = () => {
@@ -87,7 +97,7 @@
     audio.play().catch(() => setPlaying(false));
   };
   audio.addEventListener('play', () => { setPlaying(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(lips); });
-  audio.addEventListener('pause', () => { setPlaying(false); cancelAnimationFrame(raf); mouth.setAttribute('ry', '2'); });
+  audio.addEventListener('pause', () => { setPlaying(false); cancelAnimationFrame(raf); });
   audio.addEventListener('ended', () => playSong(sCur + 1));
   sPlay.addEventListener('click', () => { if (audio.paused) audio.play(); else audio.pause(); });
   document.getElementById('stage-prev').addEventListener('click', () => playSong(sCur - 1));
