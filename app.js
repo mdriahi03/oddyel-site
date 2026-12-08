@@ -64,6 +64,8 @@
   const SONGS = window.ODDYEL_SONGS || [
     { t: 'Mal au cœur', src: '/sons/mal-au-coeur.mp3', start: 0 },
     { t: 'On side (CCTF)', src: '/sons/on-side.mp3', start: 0 },
+    { t: 'Oddyel', src: '/sons/oddyel.mp3', start: 0 },
+    { t: 'Vaurien', src: '/sons/vaurien.mp3', start: 0 },
   ];
   const stage = document.getElementById('stage'), audio = document.getElementById('stage-audio'), sTitle = document.getElementById('stage-title'), sPlay = document.getElementById('stage-play'), rapperImg = document.getElementById('rapper-img'), notes = document.getElementById('notes');
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
