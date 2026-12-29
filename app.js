@@ -29,9 +29,14 @@
   const petal = document.getElementById('petal'), mini = document.getElementById('mini'), frame = document.getElementById('mini-frame'), mTitle = document.getElementById('mini-title');
   let cur = -1, closed = false, spApi = null, spCtl = null, spTrack = null, spSought = false;
   window.onSpotifyIframeApiReady = api => { spApi = api; if (spTrack) loadSpotify(spTrack); };
+  // l'API Spotify n'est chargée qu'au premier son Spotify lancé (aucune connexion à Spotify avant)
+  const chargerApiSpotify = () => {
+    if (chargerApiSpotify.fait) return; chargerApiSpotify.fait = true;
+    const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; document.body.appendChild(s);
+  };
   const loadSpotify = tr => {
     spTrack = tr;
-    if (!spApi) { // secours si l'API Spotify ne charge pas : lecteur simple
+    if (!spApi) { chargerApiSpotify(); // secours si l'API Spotify ne charge pas : lecteur simple
       clearTimeout(loadSpotify.t); loadSpotify.t = setTimeout(() => { if (!spApi && spTrack === tr) document.getElementById('sp-host').innerHTML = '<iframe src="https://open.spotify.com/embed/track/' + tr.sp + '?utm_source=generator&theme=0" allow="autoplay; encrypted-media" title="' + tr.t + '"></iframe>'; }, 2500);
       return; }
     const uri = 'spotify:track:' + tr.sp; spSought = false;
@@ -55,7 +60,7 @@
     cur = (i + tracks.length) % tracks.length; const tr = tracks[cur]; mTitle.textContent = tr.t;
     stopAll(); mini.classList.toggle('is-spotify', !!tr.sp);
     if (tr.sp) loadSpotify(tr);
-    else frame.src = 'https://www.youtube.com/embed/' + tr.yt + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&fs=0&start=' + tr.start + '&end=' + (tr.start + CLIP);
+    else frame.src = 'https://www.youtube-nocookie.com/embed/' + tr.yt + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&fs=0&start=' + tr.start + '&end=' + (tr.start + CLIP);
   };
   const onScroll = () => { if (!closed && mini.hidden && document.getElementById('stage').hidden && scrollY > 120) petal.hidden = false; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
